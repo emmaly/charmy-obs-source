@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Wire v1, one JSON text frame for each message. The authority is
-// CharmCrafterLite's obsbridge/wire.go: a change is made there first, and then
+// the server's code: a change is made there first, and then
 // copied here with testdata/wire. The report frame is in report.h.
 #pragma once
 

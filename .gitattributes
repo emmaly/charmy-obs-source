@@ -1,2 +1,5 @@
 # Every checkout has the same bytes: tests read these files as they are.
 * text=auto eol=lf
+
+# Not part of the released source.
+/dev export-ignore

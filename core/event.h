@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Which changes in OBS may be told, and what each may say. Nothing here calls
-// OBS. The authority is obsbridge/events.go in CharmCrafterLite.
+// OBS. The server's code is the authority.
 #pragma once
 
 #include "core/permissions.h"

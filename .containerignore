@@ -1,0 +1,10 @@
+.git
+build*
+out
+dev
+.cache
+.secrets
+secrets
+.env*
+*.pem
+*.key

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The window's words: every key in the code has text, and every row is named
-// as CharmCrafterLite's web-next/src/lib/obs.ts names it, and every operation as
+// as the page at ch.army names it, and every operation as
 // obsstep.ts does.
 #include "core/activity.h"
 #include "core/permissions.h"

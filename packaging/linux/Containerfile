@@ -1,0 +1,26 @@
+# Builds, tests, and packs the Linux archive. From the top folder:
+#
+#   podman build -f packaging/linux/Containerfile -o out .
+#
+# Debian 13's libraries are old enough for current distributions, and its
+# libcurl is new enough to have wss. OBS's headers and libraries are those of
+# the oldest OBS the plugin supports. They are linked against, and not packed.
+FROM docker.io/library/debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates cmake curl g++ golang-go libcurl4-openssl-dev libgl-dev libsimde-dev libx11-dev ninja-build qt6-base-dev
+ADD --checksum=sha256:c95d76c492dc1f3527155c24fcc7ca9f14fd8a4c2770a355687f57493320a408 \
+    https://github.com/obsproject/obs-studio/releases/download/31.1.0/OBS-Studio-31.1.0-Ubuntu-24.04-x86_64.deb /obs.deb
+RUN dpkg-deb -x /obs.deb /obs && rm /obs.deb
+COPY . /src
+# The tests of files that cannot be written need a user that is not root.
+RUN useradd -m build && mkdir /build && chown build /build
+USER build
+RUN cmake -G Ninja -S /src -B /build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DCMAKE_PREFIX_PATH=/obs/usr/local -DCMAKE_SHARED_LINKER_FLAGS=-Wl,--allow-shlib-undefined \
+    -DCMAKE_MODULE_LINKER_FLAGS=-Wl,--allow-shlib-undefined
+RUN cmake --build /build
+RUN ctest --test-dir /build -j 8 --timeout 400 --output-on-failure
+RUN cd /build && cpack
+
+FROM scratch
+COPY --from=build /build/charmy-obs-*-linux-x64.tar.gz /

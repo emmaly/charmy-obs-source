@@ -16,7 +16,7 @@
 namespace charmy {
 
 // Row is one permission row. The order and keys are those of SeeRows then
-// ChangeRows in CharmCrafterLite's obsbridge/wire.go.
+// ChangeRows in the server's code.
 enum class Row {
     // See
     SeeScenes,
@@ -187,7 +187,7 @@ constexpr std::optional<Row> rowFor(Operation op) {
     return kOperationRows[i].second;
 }
 
-// The keys are those of Ops in CharmCrafterLite's obsbridge/ops.go.
+// The keys are those of Ops in the server's code.
 std::string_view key(Operation op); // "" for an operation that does not exist
 std::optional<Operation> operationFromKey(std::string_view key);
 

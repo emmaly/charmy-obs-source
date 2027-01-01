@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Linking to a channel, without the network: what to ask and when, and what
-// the answers mean. See CharmCrafterLite's tts/obs_link.go.
+// the answers mean. The server's code is the authority.
 #pragma once
 
 #include <chrono>

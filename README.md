@@ -5,12 +5,10 @@ see and change OBS, as far as the streamer allows. The streamer sets what is
 allowed in the plugin's own window, everything starts off, and nothing the
 server sends can change it.
 
-This repository holds the source code of each released version: one commit and one
-tag for each release, such as `v0.4.0`. It is here so that anyone who has the plugin
-can get its source.
-
-Issues and pull requests are not taken here. For help, or to report a problem, ask on
-[Discord](https://ch.army/discord).
+The source of each released version is in
+[charmy-obs-source](https://github.com/emmaly/charmy-obs-source), with one commit and one
+tag for each, such as `v0.4.0`. Issues and pull requests are not taken there. For help, or
+to report a problem, ask on [Discord](https://ch.army/discord).
 
 ## What flows can change
 
@@ -179,7 +177,13 @@ You need 64-bit Windows and OBS 31.1 or newer. Close OBS, and copy the
 to uninstall. An OBS in portable mode does not look there. The zip's
 `README.txt` (`packaging/README-windows.txt`) says the same, and offers the source.
 
-## Install on Linux, by hand
+## Install on Linux
+
+The archive `charmy-obs-<version>-linux-x64.tar.gz` is for distributions about as new as
+Debian 13. Its `README.txt` (`packaging/README-linux.txt`) has the steps.
+`podman build -f packaging/linux/Containerfile -o out .` makes it, and tests it.
+
+### By hand
 
 This is for an OBS from your distribution's packages, not the Flatpak. Get what
 Build and test names, close OBS, and in this folder:
@@ -202,7 +206,8 @@ than OBS 31.1.
 
 ## Wire
 
-Wire v1 is what the plugin and the server at ch.army say to each other. The server's code defines it. A frame holds at most 256 KiB
+Wire v1 is what the plugin and the server at ch.army say to each other. The server's
+code is the authority for it. A frame holds at most 256 KiB
 and at most 20,000 list entries, nested ones included. The plugin does not
 count the entries: its own limits (500 items, 256 KiB, and OBS's 36-character
 UUIDs) keep a report under that. A change that lets a report hold more, or
@@ -214,7 +219,7 @@ shorter, entries has to count them.
 |---|---|
 | `core/` | Permissions, wire v1 and the report, reading and checking commands and finding what they act on, animations, which changes are told and whose they are, the activity list, rate limits, following scene collections, the JSON reader and writer, files, server addresses, back-off, and the steps of a link. C++20, standard library only (plus the system's own calls in `file.cpp`, `file_windows.cpp`, and `suspend.cpp`). No OBS, Qt, or curl. |
 | `plugin/` | The connection, linking, and the token file (`connection`, `http`, `link`, `secret`) need libcurl, and no running OBS. The rest is the plugin itself: `inventory` reads OBS, `events` connects to OBS's signals, `controller` ties the parts together on the UI thread, and `window` is Tools > Charmy. |
-| `packaging/` | The read-me of the Windows zip. |
+| `packaging/` | The read-me files of the Windows zip and the Linux archive, and the container that the Linux one is built in. |
 | `tools/winsdk/` | Fetches what a Windows build needs. See Build on Windows. |
 | `data/locale/` | The window's words. A test holds the row names to the ones on the page at ch.army. |
 | `tests/` | One program for each part, with no test framework. `tests/wsserver` is the Go server the connection is tested against. |
