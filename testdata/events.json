@@ -1,0 +1,28 @@
+{
+  "events": [
+    {"Key": "scene_changed", "Row": "see_scenes", "Item": false, "Scene": true, "Values": ["scene", "from_scene"]},
+    {"Key": "source_shown", "Row": "see_sources", "Item": true, "Scene": false, "Values": ["source", "scene"]},
+    {"Key": "source_hidden", "Row": "see_sources", "Item": true, "Scene": false, "Values": ["source", "scene"]},
+    {"Key": "muted", "Row": "see_audio", "Item": true, "Scene": false, "Values": ["source"]},
+    {"Key": "unmuted", "Row": "see_audio", "Item": true, "Scene": false, "Values": ["source"]},
+    {"Key": "volume_changed", "Row": "see_audio", "Item": true, "Scene": false, "Values": ["source", "volume", "previous"]},
+    {"Key": "text_changed", "Row": "see_text", "Item": true, "Scene": false, "Values": ["source", "text", "previous"]},
+    {"Key": "moved", "Row": "see_sources", "Item": true, "Scene": false, "Values": ["source", "scene", "x", "y"]},
+    {"Key": "order_changed", "Row": "see_sources", "Item": false, "Scene": true, "Values": ["scene"]},
+    {"Key": "filter_enabled", "Row": "see_filters", "Item": true, "Scene": false, "Values": ["source", "filter"]},
+    {"Key": "filter_disabled", "Row": "see_filters", "Item": true, "Scene": false, "Values": ["source", "filter"]},
+    {"Key": "media_started", "Row": "see_media", "Item": true, "Scene": false, "Values": ["source"]},
+    {"Key": "media_ended", "Row": "see_media", "Item": true, "Scene": false, "Values": ["source"]},
+    {"Key": "stream_started", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "stream_stopped", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "recording_started", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "recording_stopped", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "recording_paused", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "recording_resumed", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "replay_saved", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "virtualcam_started", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "virtualcam_stopped", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "studio_enabled", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null},
+    {"Key": "studio_disabled", "Row": "see_outputs", "Item": false, "Scene": false, "Values": null}
+  ]
+}

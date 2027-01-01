@@ -1,0 +1,1 @@
+{"type":"command","id":"cmd-10","command":{"op":"position","ttl_ms":3000,"args":{"collection":"c-1","source":"11111111-1111-1111-1111-111111111111","x":-90001,"y":120.5,"x_by":false,"y_by":true,"over_ms":2000}}}

@@ -1,0 +1,13 @@
+/build*/
+/.cache/
+compile_commands.json
+CMakeUserPresets.json
+
+# Secrets never belong here.
+.secrets/
+secrets/
+.env
+.env.*
+*.pem
+*.key
+*token*.json

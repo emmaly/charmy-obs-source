@@ -1,0 +1,1 @@
+{"type":"event","event":{"kind":"volume_changed","collection":"col-1","uuid":"11111111-1111-1111-1111-111111111111","seq":45,"values":{"source":"Mic","volume":50,"previous":80}}}
